@@ -4,36 +4,36 @@
 [![macOS](https://img.shields.io/badge/macOS-14+-007AFF?logo=apple)](https://developer.apple.com/macos)
 [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
-A native macOS menu bar app for [Filebin](https://filebin.net) — upload, download, and manage file bins right from your menu bar.
+> [English](README.en.md) · 中文
 
-![AppIcon](https://img.shields.io/badge/icon-shippingbox-blue)
+原生 macOS 菜单栏应用，基于 [Filebin](https://filebin.net) 的文件传输工具 —— 在菜单栏中上传、下载和管理文件 bin。
 
-## Features
+## 功能
 
-- **Menu bar quick upload** — drag & drop or pick files from menu bar popover
-- **Download files** — paste a Filebin URL, browse files, download individually or as ZIP archive
-  - Real-time download progress with percentage
-- **Upload history** — persistent history of uploaded/downloaded bins with search
-- **Settings** — default save location, download destination, clear data
-- **Fully native** — SwiftUI + AppKit, no web wrappers
+- **菜单栏快速上传** — 拖拽文件或通过文件选择器上传
+- **下载文件/归档** — 粘贴 Filebin 链接，浏览文件，单个下载或打包 ZIP
+  - 实时下载进度 + 百分比显示
+- **上传/下载历史** — 持久化记录，支持搜索
+- **设置项** — 默认保存位置、下载目录、清空数据
+- **纯原生** — SwiftUI + AppKit，非 Web 套壳
 
-## Requirements
+## 系统要求
 
-- macOS 14 (Sonoma) or later
-- Apple Silicon or Intel Mac
+- macOS 14 (Sonoma) 或更高
+- Apple Silicon / Intel Mac
 
-## Installation
+## 安装
 
-[Download the latest release](https://github.com/FallingMY/filebin-mac-app/releases/latest) and:
+[下载最新 Release](https://github.com/FallingMY/filebin-mac-app/releases/latest)：
 
-1. Unzip `Filebin.zip`
-2. Right-click `Filebin.app` → **Open** (first launch only, due to ad-hoc signing)
-3. App runs in menu bar — no Dock icon
+1. 解压 `Filebin.zip`
+2. 右键 `Filebin.app` → **打开**（首次启动需要，因采用 ad-hoc 签名）
+3. 应用运行在菜单栏，无 Dock 图标
 
-> **Note:** The app is ad-hoc signed but not notarized. macOS may show a warning on first launch.
-> A Developer ID–signed + notarized version will follow in a future release.
+> **注意：** 应用使用 ad-hoc 签名，未经公证。首次打开时 macOS 可能提示无法验证开发者。
+> 后续版本会使用 Developer ID 签名 + 公证。
 
-## Build from Source
+## 自行构建
 
 ```bash
 git clone https://github.com/FallingMY/filebin-mac-app.git
@@ -41,34 +41,34 @@ cd filebin-mac-app
 swift build -c release
 ```
 
-The binary will be at `.build/release/Filebin`.
+编译产物在 `.build/release/Filebin`。
 
-To build a distributable `.app` bundle:
+构建可分发 `.app` 包：
 
 ```bash
 swift build -c release
 cp .build/release/Filebin /path/to/Filebin.app/Contents/MacOS/
 ```
 
-## Usage
+## 使用说明
 
-| Action | How |
-|---|---|
-| Upload | Click menu bar icon → drop files or pick via file dialog |
-| Download | Paste `https://filebin.net/<bin_id>` → parse → pick files |
-| History | View all past uploads/downloads in the History tab |
-| Settings | Configure save location and other preferences |
-| Show Window | Right-click menu bar icon → "显示窗口" |
-| Quit | Right-click menu bar icon → "退出" |
+| 操作 | 方法 |
+|------|------|
+| 上传 | 点击菜单栏图标 → 拖拽文件或选择文件 |
+| 下载 | 粘贴链接 `https://filebin.net/<bin_id>` → 解析 → 选择文件 |
+| 历史 | 在 History 标签页查看所有记录 |
+| 设置 | 在 Settings 标签页配置保存位置等 |
+| 显示窗口 | 右键菜单栏图标 → "显示窗口" |
+| 退出 | 右键菜单栏图标 → "退出" |
 
-## Tech Stack
+## 技术栈
 
-- **Language:** Swift 6
-- **UI:** SwiftUI + AppKit (`MenuBarExtra`, `NSMenu`)
-- **Networking:** `URLSession` with custom `URLSessionDataDelegate` for upload/download progress
-- **Persistence:** JSON files organized by date (no Core Data dependency)
-- **Dependencies:** [HotKey](https://github.com/soffes/HotKey) for keyboard shortcuts
+- **语言：** Swift 6
+- **UI：** SwiftUI + AppKit（`MenuBarExtra`、`NSMenu`）
+- **网络：** `URLSession` + 自定义 `URLSessionDataDelegate` 实现上传/下载进度回调
+- **持久化：** JSON 按日期分片存储（无 Core Data 依赖）
+- **依赖：** [HotKey](https://github.com/soffes/HotKey) 键盘快捷键
 
-## License
+## 许可证
 
-MIT License — see [LICENSE](LICENSE).
+MIT License — 详见 [LICENSE](LICENSE)。
