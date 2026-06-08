@@ -84,6 +84,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/StatusItemRightClickHandler.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/UploadView.swift"
         },
         {
@@ -118,6 +122,7 @@
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/DownloadView.swift.o",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/HistoryView.swift.o",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/SettingsView.swift.o",
+        "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/StatusItemRightClickHandler.swift.o",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadView.swift.o"
       ],
       "otherArguments" : [
@@ -138,7 +143,6 @@
         "-entry-point-function-name",
         "-Xfrontend",
         "Filebin_main",
-        "-color-diagnostics",
         "-swift-version",
         "6",
         "-sdk",
@@ -229,6 +233,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/StatusItemRightClickHandler.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadView.swift.o"
         },
         {
@@ -253,6 +261,7 @@
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/DownloadView.swift",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/HistoryView.swift",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/SettingsView.swift",
+        "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/StatusItemRightClickHandler.swift",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/UploadView.swift"
       ],
       "tempsPath" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build",
@@ -325,7 +334,6 @@
         "-emit-objc-header",
         "-emit-objc-header-path",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/HotKey.build/HotKey-Swift.h",
-        "-color-diagnostics",
         "-swift-version",
         "5",
         "-sdk",
@@ -422,6 +430,7 @@
       "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/DownloadView.swift",
       "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/HistoryView.swift",
       "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/SettingsView.swift",
+      "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/StatusItemRightClickHandler.swift",
       "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/UploadView.swift",
       "-I",
       "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Modules",
@@ -442,7 +451,6 @@
       "-entry-point-function-name",
       "-Xfrontend",
       "Filebin_main",
-      "-color-diagnostics",
       "-swift-version",
       "6",
       "-sdk",
@@ -502,7 +510,6 @@
       "-emit-objc-header",
       "-emit-objc-header-path",
       "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/HotKey.build/HotKey-Swift.h",
-      "-color-diagnostics",
       "-swift-version",
       "5",
       "-sdk",
@@ -629,6 +636,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/StatusItemRightClickHandler.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/UploadView.swift"
         }
       ],
@@ -692,6 +703,10 @@
         {
           "kind" : "file",
           "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/SettingsView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/StatusItemRightClickHandler.swift.o"
         },
         {
           "kind" : "file",

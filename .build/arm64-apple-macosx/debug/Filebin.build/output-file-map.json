@@ -92,6 +92,12 @@
     "swiftmodule": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/SettingsView~partial.swiftmodule",
     "swift-dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/SettingsView.swiftdeps"
   },
+  "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/StatusItemRightClickHandler.swift": {
+    "dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/StatusItemRightClickHandler.d",
+    "object": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/StatusItemRightClickHandler.swift.o",
+    "swiftmodule": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/StatusItemRightClickHandler~partial.swiftmodule",
+    "swift-dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/StatusItemRightClickHandler.swiftdeps"
+  },
   "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/UploadView.swift": {
     "dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadView.d",
     "object": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadView.swift.o",

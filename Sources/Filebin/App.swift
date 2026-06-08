@@ -1,14 +1,8 @@
-import Foundation
+import AppKit
 import SwiftUI
 
 @main
 struct FilebinApp: App {
-    init() {
-        DispatchQueue.main.async {
-            NSApp.setActivationPolicy(.regular)
-        }
-    }
-
     @State private var selectedTab: Tab = .upload
     @State private var historyLoaded = false
     @State private var downloadLoaded = false
@@ -32,6 +26,12 @@ struct FilebinApp: App {
         }
     }
 
+    init() {
+        DispatchQueue.main.async {
+            NSApp.setActivationPolicy(.accessory)
+        }
+    }
+
     var body: some Scene {
         Window("Filebin", id: "main") {
             ContentView(
@@ -41,10 +41,6 @@ struct FilebinApp: App {
                 downloadStore: downloadStore
             )
             .onAppear {
-                // 激活窗口焦点
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                    NSApp.activate(ignoringOtherApps: true)
-                }
                 if !historyLoaded {
                     historyLoaded = true
                     Task { await historyStore.loadFromDisk() }
@@ -58,9 +54,25 @@ struct FilebinApp: App {
         .windowResizability(.contentSize)
         .defaultSize(width: 440, height: 600)
 
+        // 菜单栏
         MenuBarExtra("Filebin", systemImage: "square.and.arrow.up") {
             CompactUploadView(uploadQueue: uploadQueue, historyStore: historyStore)
+
+            // 右键菜单处理器（不可见）
+            StatusItemRightClickHandler(
+                onShowWindow: { openMainWindow() },
+                onQuit: { NSApp.terminate(nil) }
+            )
+            .frame(width: 0, height: 0)
         }
         .menuBarExtraStyle(.window)
+    }
+
+    private func openMainWindow() {
+        // 查找并显示主窗口
+        if let window = NSApp.windows.first(where: { $0.title == "Filebin" && !$0.isFloatingPanel }) {
+            window.makeKeyAndOrderFront(nil)
+            window.orderFrontRegardless()
+        }
     }
 }
