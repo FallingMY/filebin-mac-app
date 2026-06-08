@@ -69,13 +69,18 @@ actor FilebinAPI {
         }
     }
 
-    func download(from bin: String, filename: String) async throws -> (data: Data, mimeType: String) {
+    func download(from bin: String, filename: String, progressHandler: (@Sendable (Double) -> Void)? = nil) async throws -> (data: Data, mimeType: String) {
         let encodedFilename = filename.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? filename
         let url = Self.baseURL.appending(path: bin).appending(path: encodedFilename)
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
 
-        let (data, response) = try await perform(request)
+        let (data, response): (Data, HTTPURLResponse)
+        if let progressHandler {
+            (data, response) = try await performDownloadWithProgress(request, progressHandler: progressHandler)
+        } else {
+            (data, response) = try await perform(request)
+        }
         try validate(response, data: data)
         return (data, response.value(forHTTPHeaderField: "Content-Type") ?? "application/octet-stream")
     }
@@ -118,12 +123,17 @@ actor FilebinAPI {
         try validate(response, data: data)
     }
 
-    func downloadArchive(bin: String, format: ArchiveFormat = .zip) async throws -> Data {
+    func downloadArchive(bin: String, format: ArchiveFormat = .zip, progressHandler: (@Sendable (Double) -> Void)? = nil) async throws -> Data {
         let url = Self.baseURL.appending(path: "archive").appending(path: bin).appending(path: format.rawValue)
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
 
-        let (data, response) = try await perform(request)
+        let (data, response): (Data, HTTPURLResponse)
+        if let progressHandler {
+            (data, response) = try await performDownloadWithProgress(request, progressHandler: progressHandler)
+        } else {
+            (data, response) = try await perform(request)
+        }
         try validate(response, data: data)
         return data
     }
@@ -131,6 +141,19 @@ actor FilebinAPI {
     private func performWithProgress(_ request: URLRequest, totalBytes: Int64, progressHandler: @escaping @Sendable (Double) -> Void) async throws -> (Data, HTTPURLResponse) {
         print("[FilebinAPI] → \(request.httpMethod ?? "GET") \(request.url?.absoluteString ?? "?") (with progress)")
         let delegate = ProgressDelegate(totalBytes: totalBytes, progressHandler: progressHandler)
+        let session = URLSession(configuration: .default, delegate: delegate, delegateQueue: nil)
+        defer { session.finishTasksAndInvalidate() }
+
+        return try await withCheckedThrowingContinuation { continuation in
+            let task = session.dataTask(with: request)
+            delegate.continuation = continuation
+            task.resume()
+        }
+    }
+
+    private func performDownloadWithProgress(_ request: URLRequest, progressHandler: @escaping @Sendable (Double) -> Void) async throws -> (Data, HTTPURLResponse) {
+        print("[FilebinAPI] ↓ \(request.httpMethod ?? "GET") \(request.url?.absoluteString ?? "?") (with progress)")
+        let delegate = DownloadProgressDelegate(progressHandler: progressHandler)
         let session = URLSession(configuration: .default, delegate: delegate, delegateQueue: nil)
         defer { session.finishTasksAndInvalidate() }
 
@@ -226,6 +249,46 @@ private final class ProgressDelegate: NSObject, @unchecked Sendable, URLSessionD
 
     func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
         responseData.append(data)
+    }
+}
+
+// MARK: - Download Progress Delegate
+
+private final class DownloadProgressDelegate: NSObject, @unchecked Sendable, URLSessionDataDelegate {
+    private let progressHandler: @Sendable (Double) -> Void
+    var continuation: CheckedContinuation<(Data, HTTPURLResponse), Error>?
+    private var responseData = Data()
+    private var expectedContentLength: Int64 = -1
+    private var urlResponse: HTTPURLResponse?
+
+    init(progressHandler: @escaping @Sendable (Double) -> Void) {
+        self.progressHandler = progressHandler
+    }
+
+    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive response: URLResponse, completionHandler: @escaping (URLSession.ResponseDisposition) -> Void) {
+        urlResponse = response as? HTTPURLResponse
+        expectedContentLength = response.expectedContentLength
+        print("[FilebinAPI]   expected: \(expectedContentLength) bytes")
+        completionHandler(.allow)
+    }
+
+    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+        responseData.append(data)
+        if expectedContentLength > 0 {
+            let progress = min(Double(responseData.count) / Double(expectedContentLength), 1.0)
+            progressHandler(progress)
+        }
+    }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+        if let error {
+            continuation?.resume(throwing: error)
+        } else if let response = urlResponse {
+            continuation?.resume(returning: (responseData, response))
+        } else {
+            continuation?.resume(throwing: URLError(.badServerResponse))
+        }
+        continuation = nil
     }
 }
 

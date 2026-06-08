@@ -137,9 +137,15 @@ struct DownloadView: View {
                 }
 
                 if isDownloading {
-                    ProgressView(value: downloadProgress, total: 1.0)
-                        .progressViewStyle(.linear)
-                        .tint(.accentColor)
+                    VStack(spacing: 4) {
+                        ProgressView(value: downloadProgress, total: 1.0)
+                            .progressViewStyle(.linear)
+                            .tint(.accentColor)
+                        Text("\(Int(downloadProgress * 100))%")
+                            .font(.caption.monospacedDigit())
+                            .foregroundColor(.secondary)
+                    }
+                    .padding(.horizontal, 12)
                 }
 
                 HStack(spacing: 8) {
@@ -269,7 +275,11 @@ struct DownloadView: View {
 
         Task {
             do {
-                let (data, _) = try await api.download(from: binId, filename: file.filename)
+                let (data, _) = try await api.download(from: binId, filename: file.filename) { progress in
+                    Task { @MainActor in
+                        downloadProgress = progress
+                    }
+                }
                 downloadProgress = 0.5
 
                 let panel = NSSavePanel()
@@ -301,7 +311,11 @@ struct DownloadView: View {
 
         Task {
             do {
-                let data = try await api.downloadArchive(bin: binId)
+                let data = try await api.downloadArchive(bin: binId) { progress in
+                    Task { @MainActor in
+                        downloadProgress = progress
+                    }
+                }
                 downloadProgress = 0.5
 
                 let panel = NSSavePanel()
