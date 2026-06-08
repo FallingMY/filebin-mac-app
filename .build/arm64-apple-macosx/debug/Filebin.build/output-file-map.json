@@ -26,11 +26,29 @@
     "swiftmodule": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/BinRecord~partial.swiftmodule",
     "swift-dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/BinRecord.swiftdeps"
   },
+  "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/DownloadStore.swift": {
+    "dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/DownloadStore.d",
+    "object": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/DownloadStore.swift.o",
+    "swiftmodule": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/DownloadStore~partial.swiftmodule",
+    "swift-dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/DownloadStore.swiftdeps"
+  },
   "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/FileRecord.swift": {
     "dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/FileRecord.d",
     "object": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/FileRecord.swift.o",
     "swiftmodule": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/FileRecord~partial.swiftmodule",
     "swift-dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/FileRecord.swiftdeps"
+  },
+  "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/HistoryStore.swift": {
+    "dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/HistoryStore.d",
+    "object": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/HistoryStore.swift.o",
+    "swiftmodule": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/HistoryStore~partial.swiftmodule",
+    "swift-dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/HistoryStore.swiftdeps"
+  },
+  "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/UploadQueue.swift": {
+    "dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadQueue.d",
+    "object": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadQueue.swift.o",
+    "swiftmodule": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadQueue~partial.swiftmodule",
+    "swift-dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadQueue.swiftdeps"
   },
   "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Services/FilebinAPI.swift": {
     "dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/FilebinAPI.d",
@@ -49,6 +67,18 @@
     "object": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadEngine.swift.o",
     "swiftmodule": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadEngine~partial.swiftmodule",
     "swift-dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadEngine.swiftdeps"
+  },
+  "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/CompactUploadView.swift": {
+    "dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/CompactUploadView.d",
+    "object": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/CompactUploadView.swift.o",
+    "swiftmodule": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/CompactUploadView~partial.swiftmodule",
+    "swift-dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/CompactUploadView.swiftdeps"
+  },
+  "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/DownloadView.swift": {
+    "dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/DownloadView.d",
+    "object": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/DownloadView.swift.o",
+    "swiftmodule": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/DownloadView~partial.swiftmodule",
+    "swift-dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/DownloadView.swiftdeps"
   },
   "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/HistoryView.swift": {
     "dependencies": "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/HistoryView.d",

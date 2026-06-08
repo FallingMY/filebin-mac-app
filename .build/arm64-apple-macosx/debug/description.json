@@ -40,7 +40,19 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/DownloadStore.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/FileRecord.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/HistoryStore.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/UploadQueue.swift"
         },
         {
           "kind" : "file",
@@ -53,6 +65,14 @@
         {
           "kind" : "file",
           "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Services/UploadEngine.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/CompactUploadView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/DownloadView.swift"
         },
         {
           "kind" : "file",
@@ -87,10 +107,15 @@
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/ContentView.swift.o",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/AppSettings.swift.o",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/BinRecord.swift.o",
+        "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/DownloadStore.swift.o",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/FileRecord.swift.o",
+        "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/HistoryStore.swift.o",
+        "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadQueue.swift.o",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/FilebinAPI.swift.o",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/Persistence.swift.o",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadEngine.swift.o",
+        "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/CompactUploadView.swift.o",
+        "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/DownloadView.swift.o",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/HistoryView.swift.o",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/SettingsView.swift.o",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadView.swift.o"
@@ -113,6 +138,7 @@
         "-entry-point-function-name",
         "-Xfrontend",
         "Filebin_main",
+        "-color-diagnostics",
         "-swift-version",
         "6",
         "-sdk",
@@ -159,7 +185,19 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/DownloadStore.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/FileRecord.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/HistoryStore.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadQueue.swift.o"
         },
         {
           "kind" : "file",
@@ -172,6 +210,14 @@
         {
           "kind" : "file",
           "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadEngine.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/CompactUploadView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/DownloadView.swift.o"
         },
         {
           "kind" : "file",
@@ -196,10 +242,15 @@
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/ContentView.swift",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/AppSettings.swift",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/BinRecord.swift",
+        "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/DownloadStore.swift",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/FileRecord.swift",
+        "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/HistoryStore.swift",
+        "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/UploadQueue.swift",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Services/FilebinAPI.swift",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Services/Persistence.swift",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Services/UploadEngine.swift",
+        "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/CompactUploadView.swift",
+        "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/DownloadView.swift",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/HistoryView.swift",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/SettingsView.swift",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/UploadView.swift"
@@ -274,6 +325,7 @@
         "-emit-objc-header",
         "-emit-objc-header-path",
         "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/HotKey.build/HotKey-Swift.h",
+        "-color-diagnostics",
         "-swift-version",
         "5",
         "-sdk",
@@ -359,10 +411,15 @@
       "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/ContentView.swift",
       "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/AppSettings.swift",
       "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/BinRecord.swift",
+      "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/DownloadStore.swift",
       "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/FileRecord.swift",
+      "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/HistoryStore.swift",
+      "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/UploadQueue.swift",
       "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Services/FilebinAPI.swift",
       "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Services/Persistence.swift",
       "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Services/UploadEngine.swift",
+      "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/CompactUploadView.swift",
+      "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/DownloadView.swift",
       "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/HistoryView.swift",
       "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/SettingsView.swift",
       "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/UploadView.swift",
@@ -385,6 +442,7 @@
       "-entry-point-function-name",
       "-Xfrontend",
       "Filebin_main",
+      "-color-diagnostics",
       "-swift-version",
       "6",
       "-sdk",
@@ -444,6 +502,7 @@
       "-emit-objc-header",
       "-emit-objc-header-path",
       "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/HotKey.build/HotKey-Swift.h",
+      "-color-diagnostics",
       "-swift-version",
       "5",
       "-sdk",
@@ -526,7 +585,19 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/DownloadStore.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/FileRecord.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/HistoryStore.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/UploadQueue.swift"
         },
         {
           "kind" : "file",
@@ -539,6 +610,14 @@
         {
           "kind" : "file",
           "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Services/UploadEngine.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/CompactUploadView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/DownloadView.swift"
         },
         {
           "kind" : "file",
@@ -576,7 +655,19 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/CompactUploadView.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/ContentView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/DownloadStore.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/DownloadView.swift.o"
         },
         {
           "kind" : "file",
@@ -585,6 +676,10 @@
         {
           "kind" : "file",
           "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/FilebinAPI.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/HistoryStore.swift.o"
         },
         {
           "kind" : "file",
@@ -601,6 +696,10 @@
         {
           "kind" : "file",
           "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadEngine.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/Filebin.build/UploadQueue.swift.o"
         },
         {
           "kind" : "file",

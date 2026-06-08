@@ -77,18 +77,21 @@ final class UploadQueue {
         let pasteboard = NSPasteboard.general
         guard let items = pasteboard.pasteboardItems else { return }
 
-        var urls: [URL] = []
+        var newURLs: [URL] = []
+        let existingPaths = Set(stagedFiles.map { $0.url.path })
         for item in items {
             for type in item.types {
-                if type == NSPasteboard.PasteboardType.fileURL, let data = item.data(forType: NSPasteboard.PasteboardType.fileURL),
-                   let url = URL(dataRepresentation: data, relativeTo: nil) {
-                    urls.append(url)
+                if type == NSPasteboard.PasteboardType.fileURL,
+                   let data = item.data(forType: NSPasteboard.PasteboardType.fileURL),
+                   let url = URL(dataRepresentation: data, relativeTo: nil),
+                   !existingPaths.contains(url.path) {
+                    newURLs.append(url)
                 }
             }
         }
 
-        if !urls.isEmpty {
-            addFiles(from: urls)
+        if !newURLs.isEmpty {
+            addFiles(from: newURLs)
         }
     }
 }

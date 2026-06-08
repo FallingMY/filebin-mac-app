@@ -7,6 +7,7 @@ let compactPanelRowHeight: CGFloat = 36
 
 struct CompactUploadView: View {
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.dismiss) private var dismiss
     @Bindable var uploadQueue: UploadQueue
     var historyStore: HistoryStore
 
@@ -68,6 +69,8 @@ struct CompactUploadView: View {
             if !uploadQueue.stagedFiles.isEmpty {
                 stagingArea
                     .padding(.top, 8)
+            } else if case .idle = uploadQueue.uploadState {
+                emptyState
             }
 
             if case .uploading = uploadQueue.uploadState {
@@ -79,6 +82,19 @@ struct CompactUploadView: View {
             Spacer(minLength: 0)
 
             bottomBar
+        }
+    }
+
+    private var emptyState: some View {
+        VStack(spacing: 8) {
+            Spacer()
+            Image(systemName: "square.and.arrow.up")
+                .font(.system(size: 28))
+                .foregroundColor(.secondary.opacity(0.4))
+            Text("选择文件或 Cmd+V 粘贴")
+                .font(.caption)
+                .foregroundColor(.secondary)
+            Spacer()
         }
     }
 
@@ -210,7 +226,10 @@ struct CompactUploadView: View {
 
             HStack {
                 Spacer()
-                Button { openWindow(id: "main") } label: {
+                Button {
+                    openWindow(id: "main")
+                    dismiss()
+                } label: {
                     HStack(spacing: 4) {
                         Text("打开完整窗口")
                         Image(systemName: "arrow.up.forward.app")
@@ -268,7 +287,7 @@ struct CompactUploadView: View {
         panel.canChooseDirectories = false
         panel.begin { response in
             if response == .OK {
-                uploadQueue.addFiles(from: panel.urls)
+                self.uploadQueue.addFiles(from: panel.urls)
             }
         }
     }
