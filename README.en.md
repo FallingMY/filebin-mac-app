@@ -2,7 +2,7 @@
 
 [![Swift](https://img.shields.io/badge/Swift-6.0-F05138?logo=swift)](https://swift.org)
 [![macOS](https://img.shields.io/badge/macOS-14+-007AFF?logo=apple)](https://developer.apple.com/macos)
-[![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+[![License](https://img.shields.io/badge/License-GPL_3.0-blue)](LICENSE)
 
 > English · [中文](README.md)
 
@@ -62,4 +62,4 @@ Binary at `.build/release/Filebin`.
 
 ## License
 
-MIT — see [LICENSE](LICENSE)。
+GPL-3.0 — see [LICENSE](LICENSE).
