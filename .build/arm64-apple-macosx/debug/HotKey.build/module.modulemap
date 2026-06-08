@@ -1,0 +1,4 @@
+module HotKey {
+    header "/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/.build/arm64-apple-macosx/debug/HotKey.build/HotKey-Swift.h"
+    requires objc
+}

@@ -1,0 +1,11 @@
+/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/App.swift
+/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/ContentView.swift
+/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/AppSettings.swift
+/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/BinRecord.swift
+/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Models/FileRecord.swift
+/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Services/FilebinAPI.swift
+/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Services/Persistence.swift
+/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Services/UploadEngine.swift
+/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/HistoryView.swift
+/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/SettingsView.swift
+/Users/Zhuanz/agent-workspace/projects/filebin-mac-app/Sources/Filebin/Views/UploadView.swift

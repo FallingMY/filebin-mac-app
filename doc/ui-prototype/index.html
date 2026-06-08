@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filebin macOS App — UI Prototype</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --accent: #007AFF;
+    --accent-hover: #0062CC;
+    --bg: #F5F5F7;
+    --bg-card: #FFFFFF;
+    --bg-secondary: #E8E8ED;
+    --fg: #1D1D1F;
+    --fg-secondary: #86868B;
+    --fg-tertiary: #A1A1A6;
+    --border: #D2D2D7;
+    --border-light: #E5E5EA;
+    --green: #30D158;
+    --green-bg: #E8F8EF;
+    --red: #FF453A;
+    --red-bg: #FFE5E5;
+    --yellow: #FFD60A;
+    --yellow-bg: #FFF9D7;
+    --shadow: 0 0 0 1px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.08);
+    --radius: 8px;
+    --radius-sm: 6px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1C1C1E;
+      --bg-card: #2C2C2E;
+      --bg-secondary: #3A3A3C;
+      --fg: #F5F5F7;
+      --fg-secondary: #98989D;
+      --fg-tertiary: #636366;
+      --border: #48484A;
+      --border-light: #38383A;
+      --green-bg: #1A3A23;
+      --red-bg: #3A1A1A;
+      --yellow-bg: #3A3520;
+      --shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 4px 12px rgba(0,0,0,0.3);
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: var(--fg);
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  /* ===== WINDOW ===== */
+  .window {
+    width: 420px;
+    height: 580px;
+    background: var(--bg-card);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ===== TITLE BAR ===== */
+  .titlebar {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px 8px;
+    gap: 12px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .traffic-lights {
+    display: flex;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  .traffic-light {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .tl-close { background: #FF5F57; }
+  .tl-minimize { background: #FEBC2E; }
+  .tl-zoom { background: #28C840; }
+
+  .titlebar-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fg);
+    flex: 1;
+  }
+
+  /* ===== SEGMENTED CONTROL ===== */
+  .segmented-control {
+    display: flex;
+    margin: 0 16px 12px;
+    background: var(--bg-secondary);
+    border-radius: 7px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .seg-btn {
+    flex: 1;
+    text-align: center;
+    padding: 5px 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--fg-secondary);
+    border: none;
+    background: transparent;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .seg-btn:hover { color: var(--fg); }
+  .seg-btn.active {
+    background: var(--bg-card);
+    color: var(--fg);
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  /* ===== TAB CONTENT ===== */
+  .tab-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 16px 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .tab-content::-webkit-scrollbar { width: 4px; }
+  .tab-content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .tab { display: none; }
+  .tab.active { display: block; }
+
+  /* ===== UPLOAD TAB ===== */
+
+  /* Drop zone */
+  .drop-zone {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 12px;
+  }
+
+  .drop-zone:hover, .drop-zone.dragover {
+    border-color: var(--accent);
+    background: rgba(0,122,255,0.05);
+  }
+
+  .drop-zone-icon {
+    font-size: 28px;
+    margin-bottom: 6px;
+    opacity: 0.6;
+  }
+
+  .drop-zone-text {
+    font-size: 13px;
+    color: var(--fg-secondary);
+    line-height: 1.6;
+  }
+
+  .drop-zone-text strong {
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .drop-zone-hint {
+    font-size: 11px;
+    color: var(--fg-tertiary);
+    margin-top: 4px;
+  }
+
+  /* Staging area */
+  .staging-area {
+    display: none;
+    margin-bottom: 12px;
+  }
+
+  .staging-area.has-files { display: block; }
+
+  .staging-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .staging-header h4 {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fg-secondary);
+    letter-spacing: 0.02em;
+  }
+
+  .btn-clear {
+    font-size: 11px;
+    color: var(--fg-tertiary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .btn-clear:hover { color: var(--red); background: var(--red-bg); }
+
+  .staging-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .staging-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+  }
+
+  .staging-item .file-icon { flex-shrink: 0; font-size: 16px; }
+  .staging-item .file-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .staging-item .file-size { color: var(--fg-tertiary); font-size: 11px; flex-shrink: 0; }
+  .staging-item .btn-remove {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--fg-tertiary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .staging-item .btn-remove:hover { background: var(--red-bg); color: var(--red); }
+
+  /* Bin name + send row */
+  .upload-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .bin-input-wrap {
+    flex: 1;
+    position: relative;
+  }
+
+  .bin-input-wrap input {
+    width: 100%;
+    padding: 7px 10px 7px 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    background: var(--bg);
+    color: var(--fg);
+    outline: none;
+  }
+
+  .bin-input-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(0,122,255,0.2); }
+  .bin-input-wrap input::placeholder { color: var(--fg-tertiary); }
+
+  .bin-input-icon {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .btn-send {
+    padding: 7px 20px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .btn-send:hover { background: var(--accent-hover); }
+  .btn-send:disabled { opacity: 0.4; cursor: default; }
+
+  /* Upload complete state */
+  .upload-complete {
+    display: none;
+    text-align: center;
+    padding: 32px 20px;
+  }
+
+  .upload-complete.show { display: block; }
+
+  .upload-complete .check-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--green-bg);
+    color: var(--green);
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+  }
+
+  .upload-complete h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .upload-complete p {
+    font-size: 12px;
+    color: var(--fg-secondary);
+    margin-bottom: 12px;
+  }
+
+  .link-display {
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 12px;
+    font-family: "SF Mono", monospace;
+    color: var(--accent);
+    margin-bottom: 12px;
+    word-break: break-all;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .link-display .link-text {
+    flex: 1;
+    text-align: left;
+  }
+
+  .btn-copy {
+    padding: 4px 12px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .btn-copy:hover { background: var(--accent-hover); }
+  .btn-copy.copied { background: var(--green); }
+
+  .upload-complete .file-summary {
+    font-size: 11px;
+    color: var(--fg-tertiary);
+    margin-bottom: 16px;
+  }
+
+  .btn-back {
+    padding: 6px 24px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--fg-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-back:hover { background: var(--bg); border-color: var(--fg-tertiary); }
+
+  /* Recent uploads */
+  .recent-section {
+    border-top: 1px solid var(--border-light);
+    padding-top: 12px;
+    margin-top: 4px;
+  }
+
+  .recent-section h4 {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--fg-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+
+  .recent-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 12px;
+  }
+
+  .recent-item:hover { background: var(--bg); }
+
+  .recent-item .file-icon { font-size: 16px; }
+  .recent-item .file-info { flex: 1; }
+  .recent-item .file-name { font-weight: 500; }
+  .recent-item .file-meta { font-size: 11px; color: var(--fg-tertiary); }
+  .recent-item .recent-badge {
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,122,255,0.08);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+
+  /* ===== HISTORY TAB ===== */
+  .history-search {
+    width: 100%;
+    padding: 7px 10px 7px 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    background: var(--bg);
+    color: var(--fg);
+    outline: none;
+    margin-bottom: 12px;
+  }
+
+  .history-search:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(0,122,255,0.2); }
+  .history-search::placeholder { color: var(--fg-tertiary); }
+
+  .history-search-wrap { position: relative; margin-bottom: 12px; }
+  .history-search-wrap .search-icon {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    opacity: 0.4;
+  }
+
+  .history-list { display: flex; flex-direction: column; gap: 4px; }
+
+  .history-item {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.15s;
+  }
+
+  .history-item:hover { border-color: var(--border); }
+
+  .history-item-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.1s;
+  }
+
+  .history-item-header:hover { background: var(--bg); }
+
+  .history-item .item-icon { font-size: 18px; flex-shrink: 0; }
+  .history-item .item-info { flex: 1; min-width: 0; }
+  .history-item .item-title {
+    font-size: 13px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .history-item .item-subtitle {
+    font-size: 11px;
+    color: var(--fg-tertiary);
+    display: flex;
+    gap: 12px;
+  }
+
+  .history-item .item-status {
+    flex-shrink: 0;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+
+  .status-active { background: rgba(48,209,88,0.1); color: var(--green); }
+  .status-expiring { background: rgba(255,214,10,0.15); color: #B8860B; }
+  .status-expired { background: var(--red-bg); color: var(--red); opacity: 0.6; }
+  .history-item.expired .item-title { opacity: 0.5; }
+  .history-item.expired .item-subtitle { opacity: 0.4; }
+  /* ===== BATCH SELECTION FOR HISTORY ===== */
+  .history-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .select-all-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--fg-secondary);
+  }
+
+  .select-all-wrap:hover { background: var(--bg); }
+
+  .history-list.batch-mode .history-item-header {
+    padding-left: 6px;
+    cursor: default;
+  }
+
+  .check-cell {
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+    cursor: pointer;
+    font-size: 11px;
+    color: transparent;
+    background: var(--bg-card);
+  }
+
+  .check-cell:hover { border-color: var(--accent); }
+  .check-cell.checked {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .history-item.selected { border-color: var(--accent); background: rgba(0,122,255,0.04); }
+
+  .batch-action-bar {
+    display: none;
+    position: sticky;
+    bottom: 0;
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .batch-action-bar.show { display: flex; }
+
+  .batch-action-bar .batch-count {
+    font-size: 12px;
+    color: var(--fg-secondary);
+    font-weight: 500;
+  }
+
+  .batch-action-bar .batch-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .batch-action-bar .btn-batch-delete {
+    padding: 6px 16px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .batch-action-bar .btn-batch-delete:hover { opacity: 0.85; }
+
+  .batch-action-bar .btn-batch-cancel {
+    padding: 6px 12px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--fg-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .batch-action-bar .btn-batch-cancel:hover { background: var(--bg); }
+
+  /* Inline sample checkbox styling */
+  .history-item .item-icon { font-size: 18px; flex-shrink: 0; }
+  .history-item .expand-icon { font-size: 10px; color: var(--fg-tertiary); transition: transform 0.2s; flex-shrink: 0; }
+  .history-item.expanded .expand-icon { transform: rotate(90deg); }
+
+  /* Expanded detail */
+  .history-detail {
+    display: none;
+    border-top: 1px solid var(--border-light);
+    padding: 12px;
+    background: var(--bg);
+  }
+
+  .history-item.expanded .history-detail { display: block; }
+
+  .detail-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+    font-size: 11px;
+    color: var(--fg-secondary);
+    margin-bottom: 10px;
+  }
+
+  .detail-meta .meta-label { color: var(--fg-tertiary); }
+
+  .detail-files {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .detail-file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    transition: background 0.1s;
+  }
+
+  .detail-file:hover { background: var(--bg-card); }
+
+  .detail-file .file-icon { font-size: 14px; }
+  .detail-file .file-name { flex: 1; }
+  .detail-file .file-size { color: var(--fg-tertiary); font-size: 11px; }
+  .detail-file .file-actions { display: flex; gap: 4px; }
+  .detail-file .file-actions button {
+    padding: 2px 8px;
+    border: none;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.1s;
+  }
+  .detail-file .btn-dl { background: var(--accent); color: white; }
+  .detail-file .btn-dl:hover { background: var(--accent-hover); }
+  .detail-file .btn-del { background: transparent; color: var(--fg-tertiary); }
+  .detail-file .btn-del:hover { color: var(--red); background: var(--red-bg); }
+
+  .detail-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .detail-actions button {
+    padding: 5px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: transparent;
+    color: var(--fg-secondary);
+  }
+
+  .detail-actions button:hover { background: var(--bg-card); border-color: var(--fg-tertiary); }
+  .detail-actions .btn-danger { color: var(--red); border-color: transparent; }
+  .detail-actions .btn-danger:hover { background: var(--red-bg); color: var(--red); border-color: var(--red); }
+  .detail-actions .btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
+  .detail-actions .btn-primary:hover { background: var(--accent-hover); }
+
+  /* History empty */
+  .history-empty {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--fg-tertiary);
+  }
+
+  .history-empty .empty-icon { font-size: 36px; margin-bottom: 8px; opacity: 0.5; }
+  .history-empty h4 { font-size: 14px; font-weight: 600; color: var(--fg-secondary); margin-bottom: 4px; }
+  .history-empty p { font-size: 12px; }
+
+  /* ===== SETTINGS TAB ===== */
+  .settings-group {
+    margin-bottom: 16px;
+  }
+
+  .settings-group h4 {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--fg-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .settings-row:last-child { border-bottom: none; }
+
+  .settings-label {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .settings-desc {
+    font-size: 11px;
+    color: var(--fg-tertiary);
+    margin-top: 1px;
+  }
+
+  /* Toggle switch */
+  .toggle {
+    width: 42px;
+    height: 24px;
+    border-radius: 12px;
+    background: #C7C7CC;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .toggle { background: #636366; }
+  }
+
+  .toggle.on { background: var(--accent); }
+
+  .toggle .knob {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: white;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+
+  .toggle.on .knob { transform: translateX(18px); }
+
+  /* Shortcut recorder */
+  .shortcut-btn {
+    padding: 4px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: "SF Mono", monospace;
+    color: var(--fg);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .shortcut-btn:hover { border-color: var(--accent); }
+  .shortcut-btn.listening { border-color: var(--accent); background: rgba(0,122,255,0.08); }
+
+  /* Directory picker */
+  .dir-picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dir-picker .dir-path {
+    font-size: 11px;
+    color: var(--fg-tertiary);
+    background: var(--bg);
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border-light);
+    font-family: "SF Mono", monospace;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dir-picker .btn-browse {
+    padding: 4px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.1s;
+  }
+
+  .dir-picker .btn-browse:hover { background: var(--bg-card); }
+
+  /* Label for setting rows with toggle */
+  .settings-label-group { flex: 1; }
+
+  /* About */
+  .settings-about {
+    text-align: center;
+    padding: 16px 0;
+    font-size: 11px;
+    color: var(--fg-tertiary);
+  }
+
+  .settings-about .version { font-size: 12px; font-weight: 600; color: var(--fg-secondary); }
+</style>
+</head>
+<body>
+
+<div class="window" id="app">
+  <!-- Title Bar -->
+  <div class="titlebar">
+    <div class="traffic-lights">
+      <div class="traffic-light tl-close"></div>
+      <div class="traffic-light tl-minimize"></div>
+      <div class="traffic-light tl-zoom"></div>
+    </div>
+    <div class="titlebar-title">Filebin</div>
+  </div>
+
+  <!-- Segmented Control -->
+  <div class="segmented-control">
+    <button class="seg-btn active" data-tab="upload">📤 上传</button>
+    <button class="seg-btn" data-tab="history">📋 历史</button>
+    <button class="seg-btn" data-tab="settings">⚙️ 设置</button>
+  </div>
+
+  <!-- === UPLOAD TAB === -->
+  <div class="tab-content" id="tab-upload">
+    <div class="tab active" id="tab-upload-inner">
+      <!-- Upload UI (hidden when complete) -->
+      <div id="upload-ui">
+        <!-- Drop Zone -->
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-zone-icon">📁</div>
+          <div class="drop-zone-text">
+            拖拽文件到此处<br>
+            或 <strong>选择文件</strong>
+          </div>
+          <div class="drop-zone-hint">支持多文件 · Cmd+Shift+U 唤起</div>
+        </div>
+
+        <!-- Staging Area -->
+        <div class="staging-area" id="stagingArea">
+          <div class="staging-header">
+            <h4>待上传 (<span id="fileCount">0</span>)</h4>
+            <button class="btn-clear" onclick="clearStaging()">清空</button>
+          </div>
+          <div class="staging-list" id="stagingList"></div>
+          <div class="upload-actions">
+            <div class="bin-input-wrap">
+              <span class="bin-input-icon">📦</span>
+              <input type="text" id="binInput" placeholder="Bin 名称（留空则随机）">
+            </div>
+            <button class="btn-send" id="btnSend" onclick="startUpload()">📤 发送上传</button>
+          </div>
+        </div>
+
+        <!-- Recent Uploads -->
+        <div class="recent-section">
+          <h4>最近上传</h4>
+          <div class="recent-item" onclick="switchTab('history')">
+            <span class="file-icon">📄</span>
+            <div class="file-info">
+              <div class="file-name">report.pdf</div>
+              <div class="file-meta">abc123def456 · 2小时前 · 7天后过期</div>
+            </div>
+            <span class="recent-badge">查看 →</span>
+          </div>
+          <div class="recent-item" onclick="switchTab('history')">
+            <span class="file-icon">🗜️</span>
+            <div class="file-info">
+              <div class="file-name">archive.zip</div>
+              <div class="file-meta">def456abc789 · 昨天 · 6天后过期</div>
+            </div>
+            <span class="recent-badge">查看 →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upload Complete State -->
+      <div class="upload-complete" id="uploadComplete">
+        <div class="check-circle">✓</div>
+        <h3>上传完成！</h3>
+        <p>文件已成功发送到 Filebin</p>
+        <div class="link-display">
+          <span class="link-text" id="uploadLink">https://filebin.net/abc123def456</span>
+          <button class="btn-copy" id="btnCopyLink" onclick="copyLink(this)">复制链接</button>
+        </div>
+        <div class="file-summary" id="uploadSummary">2 个文件 · 共 2.6 MB</div>
+        <button class="btn-back" onclick="backToUpload()">↩ 返回继续上传</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- === HISTORY TAB === -->
+  <div class="tab-content" id="tab-history">
+    <div class="tab" id="tab-history-inner">
+      <div class="history-toolbar">
+        <div class="history-search-wrap" style="flex:1;margin-bottom:0">
+          <span class="search-icon">🔍</span>
+          <input class="history-search" style="margin-bottom:0" placeholder="搜索 bin ID 或文件名...">
+        </div>
+        <div class="select-all-wrap" id="selectAllToggle" onclick="toggleSelectAll()">
+          <div class="check-cell" id="selectAllCheck">✓</div>
+          <span>全选</span>
+        </div>
+      </div>
+
+      <div class="history-list" id="historyList">
+        <!-- Item 1: active -->
+        <div class="history-item" id="item-0">
+          <div class="history-item-header" onclick="toggleExpand(this.parentElement)">
+            <div class="check-cell" onclick="event.stopPropagation();toggleSelectItem(this)">✓</div>
+            <span class="item-icon">📄</span>
+            <div class="item-info">
+              <div class="item-title">report.pdf + 1 个文件</div>
+              <div class="item-subtitle">
+                <span>abc123def456</span>
+                <span>2小时前</span>
+                <span>2.6 MB</span>
+                <span>7天后过期</span>
+              </div>
+            </div>
+            <span class="item-status status-active">有效</span>
+            <span class="expand-icon">▶</span>
+          </div>
+          <div class="history-detail">
+            <div class="detail-meta">
+              <div><span class="meta-label">Bin ID:</span> abc123def456</div>
+              <div><span class="meta-label">创建:</span> 2026-06-08 14:07</div>
+              <div><span class="meta-label">到期:</span> 2026-06-15 14:07（7天后）</div>
+              <div><span class="meta-label">文件数:</span> 2</div>
+            </div>
+            <div class="detail-files">
+              <div class="detail-file">
+                <span class="file-icon">📄</span>
+                <span class="file-name">report.pdf</span>
+                <span class="file-size">182 KB</span>
+                <div class="file-actions">
+                  <button class="btn-dl">⬇️</button>
+                  <button class="btn-del" onclick="event.stopPropagation()">✕</button>
+                </div>
+              </div>
+              <div class="detail-file">
+                <span class="file-icon">🖼️</span>
+                <span class="file-name">screenshot.png</span>
+                <span class="file-size">2.4 MB</span>
+                <div class="file-actions">
+                  <button class="btn-dl">⬇️</button>
+                  <button class="btn-del" onclick="event.stopPropagation()">✕</button>
+                </div>
+              </div>
+            </div>
+            <div class="detail-actions">
+              <button class="btn-primary" onclick="event.stopPropagation()">⬇️ 下载全部 (ZIP)</button>
+              <button onclick="event.stopPropagation()">🌐 在浏览器中打开</button>
+              <button class="btn-danger" onclick="event.stopPropagation()">🗑️ 删除 Bin</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2: active -->
+        <div class="history-item" id="item-1">
+          <div class="history-item-header" onclick="toggleExpand(this.parentElement)">
+            <div class="check-cell" onclick="event.stopPropagation();toggleSelectItem(this)">✓</div>
+            <span class="item-icon">🗜️</span>
+            <div class="item-info">
+              <div class="item-title">archive.zip</div>
+              <div class="item-subtitle">
+                <span>def456abc789</span>
+                <span>昨天</span>
+                <span>8.2 MB</span>
+                <span>6天后过期</span>
+              </div>
+            </div>
+            <span class="item-status status-active">有效</span>
+            <span class="expand-icon">▶</span>
+          </div>
+          <div class="history-detail">
+            <div class="detail-meta">
+              <div><span class="meta-label">Bin ID:</span> def456abc789</div>
+              <div><span class="meta-label">创建:</span> 2026-06-07 09:30</div>
+              <div><span class="meta-label">到期:</span> 2026-06-14 09:30（6天后）</div>
+              <div><span class="meta-label">文件数:</span> 1</div>
+            </div>
+            <div class="detail-files">
+              <div class="detail-file">
+                <span class="file-icon">🗜️</span>
+                <span class="file-name">archive.zip</span>
+                <span class="file-size">8.2 MB</span>
+                <div class="file-actions">
+                  <button class="btn-dl">⬇️</button>
+                  <button class="btn-del" onclick="event.stopPropagation()">✕</button>
+                </div>
+              </div>
+            </div>
+            <div class="detail-actions">
+              <button class="btn-primary" onclick="event.stopPropagation()">⬇️ 下载 (ZIP)</button>
+              <button onclick="event.stopPropagation()">🌐 在浏览器中打开</button>
+              <button class="btn-danger" onclick="event.stopPropagation()">🗑️ 删除 Bin</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3: expiring soon -->
+        <div class="history-item" id="item-2">
+          <div class="history-item-header" onclick="toggleExpand(this.parentElement)">
+            <div class="check-cell" onclick="event.stopPropagation();toggleSelectItem(this)">✓</div>
+            <span class="item-icon">🖼️</span>
+            <div class="item-info">
+              <div class="item-title">photo.png</div>
+              <div class="item-subtitle">
+                <span>ghi789xyz</span>
+                <span>3天前</span>
+                <span>1.5 MB</span>
+                <span>4天后过期</span>
+              </div>
+            </div>
+            <span class="item-status status-expiring">即将过期</span>
+            <span class="expand-icon">▶</span>
+          </div>
+          <div class="history-detail">
+            <div class="detail-meta">
+              <div><span class="meta-label">Bin ID:</span> ghi789xyz</div>
+              <div><span class="meta-label">创建:</span> 2026-06-05 11:20</div>
+              <div><span class="meta-label">到期:</span> 2026-06-12 11:20（4天后）</div>
+              <div><span class="meta-label">文件数:</span> 1</div>
+            </div>
+            <div class="detail-files">
+              <div class="detail-file">
+                <span class="file-icon">🖼️</span>
+                <span class="file-name">photo.png</span>
+                <span class="file-size">1.5 MB</span>
+                <div class="file-actions">
+                  <button class="btn-dl">⬇️</button>
+                  <button class="btn-del" onclick="event.stopPropagation()">✕</button>
+                </div>
+              </div>
+            </div>
+            <div class="detail-actions">
+              <button class="btn-primary" onclick="event.stopPropagation()">⬇️ 下载全部 (ZIP)</button>
+              <button onclick="event.stopPropagation()">🌐 在浏览器中打开</button>
+              <button class="btn-danger" onclick="event.stopPropagation()">🗑️ 删除 Bin</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4: expired (grayed) -->
+        <div class="history-item expired" id="item-3">
+          <div class="history-item-header" onclick="toggleExpand(this.parentElement)">
+            <div class="check-cell" onclick="event.stopPropagation();toggleSelectItem(this)">✓</div>
+            <span class="item-icon">📋</span>
+            <div class="item-info">
+              <div class="item-title">meeting-notes.md</div>
+              <div class="item-subtitle">
+                <span>jkl012mno</span>
+                <span>上周</span>
+                <span>45 KB</span>
+                <span>已过期</span>
+              </div>
+            </div>
+            <span class="item-status status-expired">已过期</span>
+            <span class="expand-icon">▶</span>
+          </div>
+          <div class="history-detail">
+            <div class="detail-meta">
+              <div><span class="meta-label">Bin ID:</span> jkl012mno</div>
+              <div><span class="meta-label">创建:</span> 2026-06-01 16:00</div>
+              <div><span class="meta-label">到期:</span> 2026-06-08 16:00（已过期）</div>
+              <div><span class="meta-label">文件数:</span> 1</div>
+            </div>
+            <div class="detail-files">
+              <div class="detail-file">
+                <span class="file-icon">📋</span>
+                <span class="file-name">meeting-notes.md</span>
+                <span class="file-size">45 KB</span>
+                <div class="file-actions">
+                  <button class="btn-del" onclick="event.stopPropagation()">✕</button>
+                </div>
+              </div>
+            </div>
+            <div class="detail-actions">
+              <button class="btn-danger" onclick="event.stopPropagation()">🗑️ 删除记录</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Batch Action Bar -->
+      <div class="batch-action-bar" id="batchBar">
+        <span class="batch-count">已选择 <strong id="batchCount">0</strong> 项</span>
+        <div class="batch-actions">
+          <button class="btn-batch-cancel" onclick="clearBatchSelection()">取消选择</button>
+          <button class="btn-batch-delete" onclick="batchDelete()">🗑️ 删除选中</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- === SETTINGS TAB === -->
+  <div class="tab-content" id="tab-settings">
+    <div class="tab" id="tab-settings-inner">
+
+      <div class="settings-group">
+        <h4>通用</h4>
+        <div class="settings-row">
+          <div class="settings-label-group">
+            <div class="settings-label">开机自启</div>
+            <div class="settings-desc">登录 macOS 时自动启动 Filebin</div>
+          </div>
+          <div class="toggle on" onclick="toggleSwitch(this)">
+            <div class="knob"></div>
+          </div>
+        </div>
+        <div class="settings-row">
+          <div class="settings-label-group">
+            <div class="settings-label">上传完成通知</div>
+            <div class="settings-desc">后台上传完成时显示系统通知</div>
+          </div>
+          <div class="toggle on" onclick="toggleSwitch(this)">
+            <div class="knob"></div>
+          </div>
+        </div>
+        <div class="settings-row">
+          <div class="settings-label-group">
+            <div class="settings-label">自动复制链接</div>
+            <div class="settings-desc">上传完成后自动复制 bin 链接到剪贴板</div>
+          </div>
+          <div class="toggle on" onclick="toggleSwitch(this)">
+            <div class="knob"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h4>快捷键</h4>
+        <div class="settings-row">
+          <div class="settings-label-group">
+            <div class="settings-label">全局快捷键</div>
+            <div class="settings-desc">唤起/隐藏 Filebin 面板</div>
+          </div>
+          <button class="shortcut-btn" id="shortcutBtn" onclick="recordShortcut(this)">
+            ⌘⇧U
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h4>下载</h4>
+        <div class="settings-row">
+          <div class="settings-label-group">
+            <div class="settings-label">默认下载目录</div>
+            <div class="settings-desc">未设置时每次弹窗选择</div>
+          </div>
+          <div class="dir-picker">
+            <span class="dir-path">~/Downloads/Filebin</span>
+            <button class="btn-browse">浏览…</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h4>关于</h4>
+        <div class="settings-about">
+          <div class="version">Filebin v1.0.0</div>
+          <div>macOS 原生文件传输工具</div>
+          <div style="margin-top:4px;color:var(--fg-tertiary)">基于 Filebin API · macOS 14+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // === Tab Switching ===
+  document.querySelectorAll('.seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.dataset.tab;
+      document.querySelectorAll('.tab-content .tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('tab-' + tab + '-inner').classList.add('active');
+    });
+  });
+
+  function switchTab(name) {
+    document.querySelectorAll('.seg-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === name);
+    });
+    document.querySelectorAll('.tab-content .tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name + '-inner').classList.add('active');
+  }
+
+  // === Staging Area ===
+  let stagedFiles = [];
+
+  const demoFiles = [
+    { name: 'report.pdf', size: '182 KB', icon: '📄' },
+    { name: 'screenshot.png', size: '2.4 MB', icon: '🖼️' },
+    { name: 'archive.zip', size: '8.2 MB', icon: '🗜️' },
+    { name: 'README.md', size: '4 KB', icon: '📋' },
+    { name: 'IMG_2024.jpg', size: '3.1 MB', icon: '🖼️' },
+  ];
+
+  function addDemoFiles() {
+    const count = 2 + Math.floor(Math.random() * 2);
+    const files = [];
+    for (let i = 0; i < count; i++) {
+      const f = demoFiles[Math.floor(Math.random() * demoFiles.length)];
+      if (!files.find(x => x.name === f.name)) files.push({...f});
+    }
+    stagedFiles = files;
+    renderStaging();
+  }
+
+  document.getElementById('dropZone').addEventListener('click', addDemoFiles);
+
+  function renderStaging() {
+    const list = document.getElementById('stagingList');
+    const count = document.getElementById('fileCount');
+    const area = document.getElementById('stagingArea');
+    const sendBtn = document.getElementById('btnSend');
+
+    if (stagedFiles.length === 0) {
+      area.classList.remove('has-files');
+      sendBtn.disabled = true;
+      return;
+    }
+
+    area.classList.add('has-files');
+    count.textContent = stagedFiles.length;
+    sendBtn.disabled = false;
+
+    list.innerHTML = stagedFiles.map((f, i) => `
+      <div class="staging-item">
+        <span class="file-icon">${f.icon}</span>
+        <span class="file-name">${f.name}</span>
+        <span class="file-size">${f.size}</span>
+        <button class="btn-remove" onclick="removeFile(${i})">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function removeFile(idx) {
+    stagedFiles.splice(idx, 1);
+    renderStaging();
+  }
+
+  function clearStaging() {
+    stagedFiles = [];
+    renderStaging();
+  }
+
+  // === Upload Simulation ===
+  function startUpload() {
+    if (stagedFiles.length === 0) return;
+
+    const sendBtn = document.getElementById('btnSend');
+    sendBtn.textContent = '⏳ 上传中...';
+    sendBtn.disabled = true;
+
+    const binName = document.getElementById('binInput').value.trim() || '(随机生成)';
+
+    setTimeout(() => {
+      sendBtn.textContent = '📤 发送上传';
+      sendBtn.disabled = false;
+
+      // Show complete state
+      document.getElementById('upload-ui').style.display = 'none';
+      document.getElementById('uploadComplete').classList.add('show');
+
+      // Set link
+      const link = binName === '(随机生成)'
+        ? 'https://filebin.net/' + Math.random().toString(36).substring(2, 8)
+        : 'https://filebin.net/' + binName;
+      document.getElementById('uploadLink').textContent = link;
+
+      const total = stagedFiles.reduce((acc, f) => {
+        const num = parseFloat(f.size);
+        return acc + (f.size.includes('MB') ? num * 1024 : num);
+      }, 0);
+      const totalStr = total > 1024 ? (total/1024).toFixed(1) + ' MB' : total.toFixed(0) + ' KB';
+      document.getElementById('uploadSummary').textContent = `${stagedFiles.length} 个文件 · 共 ${totalStr}`;
+
+      stagedFiles = [];
+      renderStaging();
+    }, 1500);
+  }
+
+  function copyLink(btn) {
+    btn.textContent = '✓ 已复制';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '复制链接';
+      btn.classList.remove('copied');
+    }, 2000);
+  }
+
+  function backToUpload() {
+    document.getElementById('uploadComplete').classList.remove('show');
+    document.getElementById('upload-ui').style.display = 'block';
+  }
+
+  // === History Expand ===
+  function toggleExpand(el) {
+    el.classList.toggle('expanded');
+  }
+
+  // === Batch Selection ===
+  function toggleSelectItem(checkCell) {
+    checkCell.classList.toggle('checked');
+    const item = checkCell.closest('.history-item');
+    item.classList.toggle('selected');
+    updateBatchBar();
+  }
+
+  function toggleSelectAll() {
+    const checks = Array.from(getAllChecks());
+    const allChecked = checks.every(c => c.classList.contains('checked'));
+    getAllChecks().forEach(c => {
+      c.classList.toggle('checked', !allChecked);
+      c.closest('.history-item').classList.toggle('selected', !allChecked);
+    });
+    document.getElementById('selectAllCheck').classList.toggle('checked', !allChecked);
+    updateBatchBar();
+  }
+
+  function getAllChecks() {
+    return document.querySelectorAll('#historyList .check-cell');
+  }
+
+  function updateBatchBar() {
+    const count = document.querySelectorAll('#historyList .check-cell.checked').length;
+    const bar = document.getElementById('batchBar');
+    document.getElementById('batchCount').textContent = count;
+    bar.classList.toggle('show', count > 0);
+    // Update select all check
+    const total = getAllChecks().length;
+    const checkedCount = count;
+    const selAll = document.getElementById('selectAllCheck');
+    selAll.classList.toggle('checked', checkedCount === total && total > 0);
+  }
+
+  function clearBatchSelection() {
+    getAllChecks().forEach(c => {
+      c.classList.remove('checked');
+      c.closest('.history-item').classList.remove('selected');
+    });
+    document.getElementById('selectAllCheck').classList.remove('checked');
+    updateBatchBar();
+  }
+
+  function batchDelete() {
+    const selected = document.querySelectorAll('#historyList .check-cell.checked');
+    const names = Array.from(selected).map(c => {
+      const item = c.closest('.history-item');
+      const title = item.querySelector('.item-title').textContent;
+      return title;
+    });
+    const count = selected.length;
+    if (count === 0) return;
+    const confirmMsg = `确定删除选中的 ${count} 个 bin 吗？\n\n${names.join('\n')}`;
+    if (!confirm(confirmMsg)) return;
+    // Simulate deletion: remove the items
+    selected.forEach(c => {
+      const item = c.closest('.history-item');
+      item.style.transition = 'all 0.3s';
+      item.style.opacity = '0';
+      item.style.transform = 'translateX(-20px)';
+      setTimeout(() => item.remove(), 300);
+    });
+    clearBatchSelection();
+  }
+
+  // === Settings Toggle ===
+  function toggleSwitch(el) {
+    el.classList.toggle('on');
+  }
+
+  // === Shortcut Recorder ===
+  function recordShortcut(btn) {
+    btn.classList.add('listening');
+    btn.textContent = '按下快捷键...';
+    const handler = (e) => {
+      e.preventDefault();
+      const parts = [];
+      if (e.metaKey) parts.push('⌘');
+      if (e.ctrlKey) parts.push('^');
+      if (e.altKey) parts.push('⌥');
+      if (e.shiftKey) parts.push('⇧');
+      const key = e.key.toUpperCase();
+      if (!['META', 'CONTROL', 'ALT', 'SHIFT'].includes(e.key)) {
+        parts.push(key === ' ' ? 'Space' : key);
+        btn.textContent = parts.join('');
+        btn.classList.remove('listening');
+        document.removeEventListener('keydown', handler);
+      }
+    };
+    document.addEventListener('keydown', handler);
+  }
+
+  // Init: upload tab visible
+  document.getElementById('tab-upload-inner').classList.add('active');
+</script>
+
+</body>
+</html>
