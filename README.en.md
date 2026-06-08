@@ -6,34 +6,32 @@
 
 > English · [中文](README.md)
 
-A native macOS menu bar app for [Filebin](https://filebin.net) — upload, download, and manage file bins right from your menu bar.
+A macOS menu bar client for [Filebin](https://filebin.net) — upload and download files without opening a browser.
 
 ## Features
 
-- **Menu bar quick upload** — drag & drop or pick files from menu bar popover
-- **Download files** — paste a Filebin URL, browse files, download individually or as ZIP archive
-  - Real-time download progress with percentage
-- **Upload history** — persistent history of uploaded/downloaded bins with search
-- **Settings** — default save location, download destination, clear data
-- **Fully native** — SwiftUI + AppKit, no web wrappers
+- **Quick upload from menu bar** — drag & drop or pick files, upload from the popover
+- **Download files** — paste a Filebin URL, browse files, download individually or as ZIP
+  - Progress bar with percentage
+- **History** — records of uploads and downloads, color-coded by expiry, searchable
+- **Settings** — configure default save location etc.
 
 ## Requirements
 
 - macOS 14 (Sonoma) or later
-- Apple Silicon or Intel Mac
+- Apple Silicon or Intel
 
 ## Installation
 
-[Download the latest release](https://github.com/FallingMY/filebin-mac-app/releases/latest) and:
+[Download the latest release](https://github.com/FallingMY/filebin-mac-app/releases/latest):
 
 1. Unzip `Filebin.zip`
-2. Right-click `Filebin.app` → **Open** (first launch only, due to ad-hoc signing)
-3. App runs in menu bar — no Dock icon
+2. Right-click `Filebin.app` → **Open** (first launch only — ad-hoc signed, not notarized)
+3. App lives in the menu bar, no Dock icon
 
-> **Note:** The app is ad-hoc signed but not notarized. macOS may show a warning on first launch.
-> A Developer ID–signed + notarized version will follow in a future release.
+> Ad-hoc signed only, no notarization. macOS may show a warning on first launch, just right-click to open.
 
-## Build from Source
+## Build
 
 ```bash
 git clone https://github.com/FallingMY/filebin-mac-app.git
@@ -41,34 +39,27 @@ cd filebin-mac-app
 swift build -c release
 ```
 
-The binary will be at `.build/release/Filebin`.
-
-To build a distributable `.app` bundle:
-
-```bash
-swift build -c release
-cp .build/release/Filebin /path/to/Filebin.app/Contents/MacOS/
-```
+Binary at `.build/release/Filebin`.
 
 ## Usage
 
 | Action | How |
 |---|---|
-| Upload | Click menu bar icon → drop files or pick via file dialog |
+| Upload | Click menu bar icon → drop or pick files |
 | Download | Paste `https://filebin.net/<bin_id>` → parse → pick files |
-| History | View all past uploads/downloads in the History tab |
-| Settings | Configure save location and other preferences |
+| History | View past records in the History tab |
+| Settings | Configure preferences in the Settings tab |
 | Show Window | Right-click menu bar icon → "显示窗口" |
 | Quit | Right-click menu bar icon → "退出" |
 
 ## Tech Stack
 
 - **Language:** Swift 6
-- **UI:** SwiftUI + AppKit (`MenuBarExtra`, `NSMenu`)
-- **Networking:** `URLSession` with custom `URLSessionDataDelegate` for upload/download progress
-- **Persistence:** JSON files organized by date (no Core Data dependency)
-- **Dependencies:** [HotKey](https://github.com/soffes/HotKey) for keyboard shortcuts
+- **UI:** SwiftUI + AppKit
+- **Networking:** URLSession with custom delegate for progress tracking
+- **Persistence:** JSON files organized by date
+- **Dependencies:** [HotKey](https://github.com/soffes/HotKey)
 
 ## License
 
-MIT License — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE)。
